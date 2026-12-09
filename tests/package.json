@@ -1,0 +1,6 @@
+{
+  "name": "package-operations-accessibility-tests",
+  "private": true,
+  "scripts": {"test": "playwright test"},
+  "devDependencies": {"@playwright/test": "1.51.1", "@axe-core/playwright": "4.10.2"}
+}

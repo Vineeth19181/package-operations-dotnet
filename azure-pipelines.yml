@@ -1,0 +1,33 @@
+trigger:
+  branches:
+    include: [main]
+pool:
+  vmImage: ubuntu-latest
+steps:
+- task: UseDotNet@2
+  inputs:
+    packageType: sdk
+    version: '8.x'
+- script: dotnet build src/PackageOperations/PackageOperations.csproj --configuration Release
+  displayName: Build ASP.NET Core
+- task: NodeTool@0
+  inputs:
+    versionSpec: '22.x'
+- script: |
+    npm install
+    npx playwright install --with-deps chromium
+    npm test
+  workingDirectory: tests
+  displayName: API validation and automated accessibility tests
+- task: PublishBuildArtifacts@1
+  condition: failed()
+  inputs:
+    PathtoPublish: tests/test-results
+    ArtifactName: browser-test-results
+  continueOnError: true
+- script: dotnet publish src/PackageOperations/PackageOperations.csproj -c Release -o $(Build.ArtifactStagingDirectory)/app
+  displayName: Publish application
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: $(Build.ArtifactStagingDirectory)/app
+    ArtifactName: application

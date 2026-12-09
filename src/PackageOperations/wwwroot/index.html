@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Package operations | Scan search</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><p class="brand">Package operations</p><p>Independent engineering demonstration</p></div></header>
+<main id="main" class="wrap" tabindex="-1"><h1>Package scan search</h1>
+<p>Search synthetic scan events and investigate routing exceptions.</p>
+<form id="filters" novalidate><fieldset><legend>Filter scans</legend><div class="fields">
+<div><label for="tracking">Tracking number (optional)</label><input id="tracking" name="tracking" maxlength="24" aria-describedby="tracking-help tracking-error"><p id="tracking-help">Enter an exact identifier, such as DEMO-1001.</p><p id="tracking-error" class="error" hidden></p></div>
+<div><label for="status">Scan status</label><select id="status" name="status"><option value="">All statuses</option><option>Received</option><option>Routed</option><option>Exception</option></select></div>
+</div><button type="submit">Search scans</button></fieldset></form>
+<section aria-labelledby="results-title"><h2 id="results-title">Scan results</h2>
+<p id="announcement" role="status" aria-atomic="true">Search to display results.</p><p id="failure" role="alert"></p>
+<div class="table-scroll" role="region" aria-label="Scan results table, scroll horizontally if needed" tabindex="0">
+<table><caption>Scan events, newest first (UTC)</caption><thead><tr><th scope="col">Tracking number</th><th scope="col">Facility</th><th scope="col">Status</th><th scope="col">Scan time (UTC)</th><th scope="col">Exception reason</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="paging"><button id="previous" type="button" disabled>Previous page</button><span id="page">Page 1</span><button id="next" type="button" disabled>Next page</button></div></section></main>
+<footer class="wrap"><p>Synthetic data only. No customer or company records.</p></footer></body></html>

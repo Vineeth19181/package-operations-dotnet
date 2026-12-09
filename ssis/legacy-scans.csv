@@ -1,0 +1,5 @@
+SourceEventId,TrackingNumber,Facility,Status,ScanTimeText,ExceptionReason
+LEG-01,DEMO-1001,HUB-A,Routed,2026-01-15T10:00:00,
+LEG-02,DEMO-1002,HUB-B,Exception,2026-01-15T10:02:00,Unreadable barcode
+LEG-02,DEMO-1002,HUB-B,Exception,2026-01-15T10:02:00,Unreadable barcode
+LEG-03,DEMO-1003,HUB-B,Routed,invalid,
